@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karnataka — One State, Many Worlds</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',Arial;background:#FAF7F2;color:#111827;perspective:1200px;overflow-x:hidden;transition:.4s}
+body.dark-mode{background:#070B14;color:#fff}
+h1,h2,h3{font-family:'Playfair Display',serif}a{text-decoration:none;color:inherit}
+/* 3D MAP BACKGROUND */
+.map3d-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;perspective:1200px}
+.map3d{width:520px;max-width:88vw;height:620px;max-height:85vh;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Karnataka_locator_map.svg/600px-Karnataka_locator_map.svg.png') center/contain no-repeat;opacity:.14;animation:spin3d 22s linear infinite;filter:drop-shadow(0 25px 35px rgba(220,38,38,.45))}
+@keyframes spin3d{0%{transform:rotateY(0) rotateX(6deg)}50%{transform:rotateY(180deg) rotateX(-4deg)}100%{transform:rotateY(360deg) rotateX(6deg)}}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.92);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+nav b{font-size:18px}nav b span{color:#F59E0B}
+nav div a{margin-left:6px;font-size:12px;background:#1f2937;padding:7px 11px;border-radius:20px;font-weight:700}
+#modeBtn{background:#F59E0B;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.hero{background:radial-gradient(900px 400px at 20% 0%,#DC2626 0%,transparent 60%),radial-gradient(800px 400px at 90% 20%,#F59E0B 0%,transparent 55%),#0B1120;color:#fff;padding:70px 20px 80px;text-align:center;position:relative;z-index:2}
+.pill{display:inline-block;background:rgba(245,158,11,.18);border:1px solid #F59E0B;color:#F59E0B;padding:7px 14px;border-radius:30px;font-size:12px;font-weight:800}
+.hero h1{font-size:46px;line-height:1.05;margin:18px auto;max-width:820px}
+.hero h1 span{background:linear-gradient(90deg,#F59E0B,#FDE68A);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#type{font-size:20px;color:#FBBF24;min-height:28px;font-weight:700;margin-top:10px}
+.hero p{max-width:640px;margin:auto;color:#d1d5db;line-height:1.7}
+.hero-nav{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-nav a{background:#fff;color:#111;padding:11px 18px;border-radius:30px;font-weight:800;font-size:13px}
+.hero-nav a:last-child{background:#DC2626;color:#fff}
+.like-box{margin-top:20px}.like-box button{background:#fff;border:none;padding:12px 22px;border-radius:30px;font-weight:800;cursor:pointer;font-size:15px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.like-box button:active{transform:scale(.92)}
+section{padding:50px 18px;max-width:1100px;margin:auto;position:relative;z-index:2}
+.dark{background:rgba(17,24,39,.95);color:#fff;border-radius:28px;padding:36px 22px}
+.sec-label{color:#DC2626;font-weight:800;letter-spacing:2px;font-size:12px}.sec-title{font-size:36px;margin:8px 0}.sec-sub{color:#6b7280;line-height:1.6}.dark .sec-sub{color:#cbd5e1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.card{background:rgba(255,255,255,.92);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card h3{font-size:22px}.card p,.card li{font-size:14px;line-height:1.7;color:#4b5563}
+.big-num{font-size:40px;font-weight:800;color:#DC2626}.big-num.gold{color:#F59E0B}
+.tag{display:inline-block;background:#FEF3C7;color:#92400e;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:800;margin:4px 4px 0 0}
+.bar{height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#F59E0B,#DC2626);border-radius:20px}
+.bento{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:26px}.bento div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:22px;border-radius:20px}.bento h3{font-size:19px;color:#FDE68A}.bento p{font-size:14px;line-height:1.65;color:#e5e7eb}
+.tour{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}.tour article{background:rgba(255,255,255,.94);border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.1);border-top:6px solid #F59E0B}.tour article:first-child{grid-column:span 2}.tour .icon-top{font-size:60px;text-align:center;padding:26px 10px 0}.tour div{padding:20px;text-align:center}.tour h3{font-size:24px}.tour p{font-size:14px;color:#4b5563;line-height:1.65;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{border:1px solid #ddd;background:#fff;padding:10px 16px;border-radius:30px;font-weight:800;cursor:pointer}.tabs button.active{background:#111827;color:#fff}
+.food{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.food article{background:rgba(255,255,255,.94);border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.08);border-top:5px solid #DC2626;text-align:center;padding:22px 16px}.food .f-emoji{font-size:48px}.food h3{font-size:17px}.food p{font-size:13px;color:#555;line-height:1.6}
+.sports{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:26px}.sports article{background:#111827;color:#fff;border-radius:20px;padding:22px;text-align:center}.sports .s-emoji{font-size:46px}.sports h3{font-size:19px;color:#FDE68A}.sports small{background:#DC2626;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800}.sports p{font-size:13px;line-height:1.65;color:#d1d5db;margin-top:10px}
+.vision{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.vision div{background:#fff;color:#111;border-radius:20px;padding:22px}.vision h3{font-size:18px}.vision p{font-size:14px;line-height:1.65;color:#4b5563}
+.quiz{background:linear-gradient(135deg,#F59E0B,#DC2626);color:#fff;border-radius:28px;padding:30px 22px;text-align:center}
+.quiz button{border:none;background:#fff;color:#111;padding:12px 20px;border-radius:30px;font-weight:800;margin:8px 6px;cursor:pointer}
+.quiz button:hover{background:#111827;color:#fff}
+footer{background:#0B1120;color:#fff;text-align:center;padding:40px 20px;position:relative;z-index:2}footer h2{font-size:28px;color:#F59E0B}footer p{color:#9ca3af;margin-top:10px}
+footer nav{position:static;background:transparent;justify-content:center;padding:0;margin-top:18px}
+.confetti{position:fixed;top:-10px;z-index:999;pointer-events:none;font-size:22px;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:700px){.hero h1{font-size:32px}.grid2,.bento,.tour,.food,.sports,.vision{grid-template-columns:1fr}.tour article:first-child{grid-column:span 1}}
+</style>
+</head>
+<body>
+
+<div class="map3d-wrap"><div class="map3d"></div></div>
+
+<nav><b>KARNATAKA <span>❤️💛</span></b><div><a href="#area">Area</a><a href="#tourism">Tourism</a><a href="#food">Food</a><a href="#quiz">Quiz</a><button id="modeBtn" onclick="toggleMode()">🌙 Dark</button></div></nav>
+
+<header class="hero">
+<span class="pill">✦ CREATIVE EDITION ✦</span>
+<h1>KARNATAKA: Where Ancient Empires Meet <span>Future Tech</span></h1>
+<div id="type"></div>
+<p>From Hampi's stone temples to Bengaluru's AI startups — Karnataka is India's past, present and future in one state.</p>
+<div class="hero-nav"><a href="#area">Explore ↓</a><a href="#tourism">Top 5 Places</a><a href="#quiz">Play Quiz 🧠</a></div>
+<div class="like-box"><button onclick="likeIt()">❤️ Give a Like to Our Karnataka — <span id="likeCount">0</span></button><p style="font-size:12px;margin-top:8px;color:#FBBF24">Click it — Confetti will appear! 🎉</p></div>
+</header>
+
+<section id="area"><span class="sec-label">01 • AREA & ECONOMY</span><h2 class="sec-title">How Big? How Rich?</h2><div class="grid2">
+<div class="card"><span class="tag">🗺️ AREA</span><h3 style="margin-top:12px">1,91,791 sq. km</h3><p><b class="big-num">6th Largest</b> state • <b>5.83%</b> of India • <b>31 Districts</b> • <b>320 km Coast</b><br>3 Zones: Coastal, Western Ghats, Deccan Plateau<br>Capital: Bengaluru | Rivers: Cauvery, Krishna, Tungabhadra</p></div>
+<div class="card"><span class="tag" style="background:#FEE2E2;color:#991b1b">💰 GDP</span><h3 style="margin-top:12px">₹32.81 Lakh Crore</h3><p><b class="big-num gold">~$371 Billion</b> • <b>8.1% Growth</b><br>Per Capita Income: <b>₹4,33,326</b> — Almost double the national average!</p><p style="margin-top:10px"><b>Services 66%</b></p><div class="bar"><i style="width:66%"></i></div><p><b>Industry 19%</b></p><div class="bar"><i style="width:19%"></i></div><p><b>Agriculture 15%</b></p><div class="bar"><i style="width:15%"></i></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="dark"><span class="sec-label" style="color:#F59E0B">02 • WHY IS KARNATAKA IMPORTANT?</span><h2 class="sec-title">India's Engine Room</h2><div class="bento">
+<div><h3>💻 Silicon Valley of India</h3><p><b>38-40%</b> of India's IT exports come from Bengaluru.</p></div>
+<div><h3>🛰️ Space & Aerospace Hub</h3><p>ISRO, HAL, DRDO — <b>65%+</b> of India's aerospace equipment.</p></div>
+<div><h3>🚀 Startup Capital</h3><p>Highest number of unicorns, GCCs and R&D hubs. Flipkart and Zerodha were born here.</p></div>
+<div><h3>☕ Coffee & Silk Powerhouse</h3><p><b>70%+ Coffee</b>, <b>45%+ Silk</b> of India.</p></div>
+<div><h3>🧬 Biotechnology Leader</h3><p><b>60%+</b> of India's biotech companies are here.</p></div>
+<div><h3>🌱 Renewable Energy Pioneer</h3><p>Top in Solar and Wind Energy. Home to Pavagada Solar Park.</p></div>
+</div></div></section>
+
+<section id="tourism"><span class="sec-label">03 • TOURISM</span><h2 class="sec-title">Top 5 Places You Must Visit</h2><div class="tour">
+<article><div class="icon-top">🏛️</div><div><span class="tag">UNESCO • VIJAYANAGARA</span><h3>1. Hampi</h3><p>Virupaksha Temple and the iconic Stone Chariot. Once the capital of the Vijayanagara Empire.</p></div></article>
+<article><div class="icon-top">👑</div><div><span class="tag">MYSURU</span><h3>2. Mysuru Palace</h3><p>Illuminated by 100,000 bulbs during Dasara. Royal Karnataka at its best.</p></div></article>
+<article><div class="icon-top">🌿</div><div><span class="tag">KODAGU</span><h3>3. Coorg</h3><p>Coffee estates and Abbey Falls. Known as the Scotland of India.</p></div></article>
+<article><div class="icon-top">🌊</div><div><span class="tag">SHIVAMOGGA</span><h3>4. Jog Falls</h3><p>India's second highest waterfall, on the Sharavathi River.</p></div></article>
+<article><div class="icon-top">🏖️</div><div><span class="tag">UTTARA KANNADA</span><h3>5. Gokarna</h3><p>Om Beach and Kudle Beach. A peaceful paradise on the Arabian Sea.</p></div></article>
+</div></section>
+
+<section id="food" style="background:rgba(255,255,255,.88);border-radius:28px"><span class="sec-label">04 • FAMOUS FOOD</span><h2 class="sec-title">Food of Karnataka 😋</h2><div class="tabs"><button class="active" onclick="filterFood('all',this)">All</button><button onclick="filterFood('breakfast',this)">Breakfast</button><button onclick="filterFood('royal',this)">Royal & Meals</button><button onclick="filterFood('sweets',this)">Sweets</button></div><div class="food" id="foodGrid">
+<article data-cat="breakfast"><div class="f-emoji">🍛</div><h3>Masala Dosa & Benne Dosa</h3><p>Crispy, buttery crepes. Davanagere Benne Dosa is famous across India.</p></article>
+<article data-cat="royal"><div class="f-emoji">🍚</div><h3>Bisi Bele Bath</h3><p>Spiced rice with ghee and boondi. A Mysuru special.</p></article>
+<article data-cat="royal"><div class="f-emoji">🫓</div><h3>Jolada Rotti & Ennegayi</h3><p>North Karnataka sorghum flatbread with stuffed brinjal curry.</p></article>
+<article data-cat="breakfast"><div class="f-emoji">🥞</div><h3>Neer Dosa & Ghee Roast</h3><p>Light coastal rice crepes with fiery Mangalorean Ghee Roast.</p></article>
+<article data-cat="sweets"><div class="f-emoji">🍬</div><h3>Mysore Pak</h3><p>A royal sweet invented in the Mysuru Palace kitchen. It melts in the mouth.</p></article>
+<article data-cat="sweets"><div class="f-emoji">🍮</div><h3>Dharwad Peda</h3><p>Caramelised milk sweet with a GI Tag from North Karnataka.</p></article>
+</div></section>
+
+<section id="sports"><span class="sec-label">05 • SPORTS LEGENDS</span><h2 class="sec-title">Players Who Made India Proud</h2><div class="sports">
+<article><div class="s-emoji">🏏</div><small>CRICKET</small><h3>Rahul Dravid</h3><p>The Wall — ICC Hall of Famer and T20 World Cup-winning coach.</p></article>
+<article><div class="s-emoji">🏏</div><small>CRICKET</small><h3>Anil Kumble</h3><p>619 Test wickets. 10 wickets in a single innings — a world record.</p></article>
+<article><div class="s-emoji">🏸</div><small>BADMINTON</small><h3>Prakash Padukone</h3><p>First Indian to win the All England Open Championship.</p></article>
+<article><div class="s-emoji">🎱</div><small>BILLIARDS</small><h3>Pankaj Advani</h3><p>28-time World Champion in billiards and snooker.</p></article>
+<article><div class="s-emoji">🏏</div><small>CRICKET</small><h3>KL Rahul</h3><p>Stylish opener from Mangaluru. A star across all formats.</p></article>
+<article><div class="s-emoji">🏸</div><small>BADMINTON</small><h3>Ashwini Ponnappa</h3><p>Commonwealth Games Gold Medalist and Olympian from Coorg.</p></article>
+</div></section>
+
+<section id="quiz"><div class="quiz">
+<h2 style="font-size:32px">🧠 Are You a Karnataka Expert?</h2>
+<p style="margin:10px 0">Answer 3 questions and check your score!</p>
+<p id="quizQ" style="font-size:20px;font-weight:800;margin:18px 0">Q1: What is the capital of Karnataka?</p>
+<div id="quizOpts"><button onclick="answer(1)">A. Mysuru</button><button onclick="answer(2)">B. Bengaluru</button><button onclick="answer(3)">C. Hubballi</button></div>
+<p id="quizResult" style="font-weight:800;margin-top:12px"></p>
+<p>Score: <span id="quizScore">0</span> / 3</p>
+</div></section>
+
+<section style="padding-top:0"><div class="dark" style="background:linear-gradient(135deg,#1e1b4b,#0B1120);border:1px solid #F59E0B"><span class="sec-label" style="color:#F59E0B">06 • VISION 2030</span><h2 class="sec-title">What Should Be Improved?</h2><div class="vision">
+<div><h3>🚇 Bengaluru Urban Mobility</h3><p>Faster Namma Metro expansion and suburban rail completion.</p></div>
+<div><h3>🏙️ Beyond Bengaluru</h3><p>Growth in Mysuru, Mangaluru, Hubballi-Dharwad and Belagavi.</p></div>
+<div><h3>💧 Water & Western Ghats</h3><p>Rejuvenate lakes and protect forests from deforestation.</p></div>
+<div><h3>🏥 North Karnataka</h3><p>Modern hospitals, skill centres and digital classrooms.</p></div>
+<div><h3>🌿 Sustainable Eco-Tourism</h3><p>Clean facilities and heritage conservation without harming nature.</p></div>
+<div><h3>🎯 My Vision</h3><p>By 2030, Karnataka will be No.1 in AI, EV, Space and Green Energy.</p></div>
+</div></div></section>
+
+<footer><h2>Kannada is Truth, Kannada is Eternal</h2><p><b style="color:#fff">Satyameva Jayate</b> — Truth Alone Triumphs<br>Our Karnataka — Our Pride ❤️💛</p><p style="font-size:12px;margin-top:14px">Made by Susheel Gowda A G | Bengaluru, Karnataka | 1st Sem ECE, SJBIT</p></footer>
+
+<script>
+function filterFood(cat,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#foodGrid article').forEach(a=>{a.style.display=(cat==='all'||a.dataset.cat===cat)?'block':'none';});}
+function toggleMode(){document.body.classList.toggle('dark-mode');document.getElementById('modeBtn').textContent=document.body.classList.contains('dark-mode')?'☀️ Light':'🌙 Dark';}
+const texts=["Our Karnataka — Our Pride","Karnataka = Coffee + Tech + Culture","From Hampi to Bengaluru — 500 Years of Glory"];
+let ti=0,ci=0;function type(){let t=texts[ti];document.getElementById('type').textContent=t.slice(0,++ci)+"|";if(ci>=t.length){setTimeout(()=>{ci=0;ti=(ti+1)%texts.length;},1500);}setTimeout(type,70);}type();
+let likes=0;function likeIt(){likes++;document.getElementById('likeCount').textContent=likes;confetti();}
+function confetti(){let em=['🎉','❤️','💛','✨','🌟'];for(let i=0;i<30;i++){let s=document.createElement('div');s.className='confetti';s.textContent=em[Math.floor(Math.random()*em.length)];s.style.left=Math.random()*100+'vw';s.style.animationDelay=(Math.random()*0.5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2600);}}
+let qs=[{q:"Q1: What is the capital of Karnataka?",o:["A. Mysuru","B. Bengaluru","C. Hubballi"],a:1},{q:"Q2: Which district is famous for coffee?",o:["A. Coorg","B. Bidar","C. Ballari"],a:0},{q:"Q3: Where is the Stone Chariot located?",o:["A. Gokarna","B. Mysuru","C. Hampi"],a:2}];
+let qi=0,score=0;
+function showQ(){if(qi>=qs.length){document.getElementById('quizQ').textContent="🎉 Finished! You scored "+score+"/3 — "+(score==3?"You are a Karnataka Expert! 🏆":"Great job!");document.getElementById('quizOpts').innerHTML="<button onclick='location.reload()'>Play Again 🔁</button>";return;}document.getElementById('quizQ').textContent=qs[qi].q;document.getElementById('quizOpts').innerHTML=qs[qi].o.map((x,i)=>`<button onclick="answer(${i})">${x}</button>`).join('');}
+function answer(i){if(i==qs[qi].a){score++;document.getElementById('quizResult').textContent="✅ Correct! Excellent!";confetti();}else{document.getElementById('quizResult').textContent="❌ Wrong! Correct answer is "+qs[qi].o[qs[qi].a];}document.getElementById('quizScore').textContent=score;qi++;setTimeout(()=>{document.getElementById('quizResult').textContent="";showQ();},900);}
+showQ();
+</script>
+</body>
+</html>
